@@ -1,0 +1,16 @@
+name: Import approved RentalCar history
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and import source history
+        shell: bash
+        run: |
+          git bundle verify rental-car-source.bundle
+          git fetch ./rental-car-source.bundle refs/heads/main:refs/heads/final-project
+          git push origin refs/heads/final-project:refs/heads/final-project
