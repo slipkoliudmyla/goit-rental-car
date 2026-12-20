@@ -1,0 +1,7 @@
+.status { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-weight: 600; color: inherit; }
+.spinner { border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; width: 20px; height: 20px; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.panel { min-height: 210px; display: grid; justify-items: center; align-content: center; gap: 14px; text-align: center; padding: 24px; background: #f7f8fa; border-radius: 12px; }
+.panel h2 { font-size: 24px; }
+.panel p { color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2s; } }

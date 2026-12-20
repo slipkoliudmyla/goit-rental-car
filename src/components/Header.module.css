@@ -1,0 +1,9 @@
+.header { background: #f2f4f7; border-bottom: 1px solid #f2f4f7; }
+.inner { max-width: 1440px; margin: auto; height: 68px; padding: 0 120px; display: flex; align-items: center; justify-content: space-between; }
+.logo { font-size: 22px; letter-spacing: -.95px; font-weight: 800; color: var(--ink); line-height: 1; }
+.logo span { color: var(--blue); }
+.inner nav { display: flex; gap: 32px; font-weight: 600; font-size: 16px; }
+.inner nav a { padding-block: 10px; transition: color .18s; }
+.inner nav a:hover, .active { color: var(--blue-dark); }
+@media (max-width: 900px) { .inner { padding-inline: 32px; } }
+@media (max-width: 480px) { .inner { padding-inline: 20px; } .inner nav { gap: 20px; } }

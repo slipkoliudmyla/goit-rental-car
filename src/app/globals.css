@@ -1,0 +1,35 @@
+@import '@fontsource/manrope/400.css';
+@import '@fontsource/manrope/500.css';
+@import '@fontsource/manrope/600.css';
+@import '@fontsource/manrope/700.css';
+@import '@fontsource/manrope/800.css';
+
+:root {
+  --ink: #101828;
+  --muted: #8d929a;
+  --blue: #3470ff;
+  --blue-dark: #0b44cd;
+  --surface: #f7f7f7;
+  --line: #dadde1;
+  --white: #fff;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body { color: var(--ink); background: var(--white); font: 500 16px/1.5 Manrope, Arial, sans-serif; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p { margin: 0; }
+button, input, textarea, select { font: inherit; }
+button, select { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .65; }
+:focus-visible { outline: 3px solid #93b2ff; outline-offset: 3px; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 12px; padding: 10px 24px; border: 1px solid transparent; font-weight: 600; line-height: 1.5; text-align: center; transition: background .18s, border-color .18s; }
+.button-primary { background: var(--blue); color: white; }
+.button-primary:hover:not(:disabled) { background: var(--blue-dark); }
+.button-outline { border-color: var(--blue); color: var(--ink); background: white; }
+.button-outline:hover:not(:disabled) { border-color: var(--blue-dark); color: var(--blue-dark); }
+.container { width: min(1200px, calc(100% - 64px)); margin-inline: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+.skip-link { position: absolute; left: 16px; top: -80px; z-index: 100; background: #fff; padding: 10px; border-radius: 5px; }
+.skip-link:focus { top: 12px; }
+@media (max-width: 480px) { .container { width: calc(100% - 40px); } }
