@@ -15,7 +15,11 @@ export function filtersFromDraft(draft: FilterDraft): Filters {
     }
     filters[key] = number;
   }
-  if (filters.minMileage !== undefined && filters.maxMileage !== undefined && filters.minMileage > filters.maxMileage) {
+  if (
+    filters.minMileage !== undefined &&
+    filters.maxMileage !== undefined &&
+    filters.minMileage > filters.maxMileage
+  ) {
     throw new Error('Minimum mileage cannot exceed maximum mileage.');
   }
   return filters;

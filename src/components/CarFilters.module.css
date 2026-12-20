@@ -1,19 +1,122 @@
-.form { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 56px; }
-.controls { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 16px; justify-content: center; }
-.field { display: grid; gap: 8px; width: 204px; }
-.field > label, .mileage legend { color: var(--muted); font-size: 14px; font-weight: 500; }
-.selectWrap { position: relative; }
-.selectWrap svg { position: absolute; right: 16px; top: 15px; pointer-events: none; font-size: 16px; }
-.selectWrap select { appearance: none; border: 1px solid transparent; border-radius: 12px; width: 100%; padding: 11px 38px 11px 16px; background: var(--surface); height: 44px; color: var(--ink); font-weight: 500; }
-.mileage { border: 0; padding: 0; margin: 0; }
-.mileage legend { padding: 0; margin-bottom: 8px; }
-.mileageInputs { display: flex; border-radius: 12px; background: var(--surface); overflow: hidden; }
-.mileageInputs label { width: 160px; display: flex; align-items: center; height: 44px; gap: 4px; padding: 0 16px; }
-.mileageInputs label:first-child { border-right: 1px solid var(--line); }
-.mileageInputs input { width: 100%; min-width: 0; border: 0; background: transparent; padding: 0; color: var(--ink); }
-.mileageInputs label:focus-within { outline: 2px solid #93b2ff; outline-offset: -2px; }
-.mileageInputs input:focus { outline: none; }
-.controls > button { min-width: 156px; }
-.error { color: #b42318; font-size: 14px; }
-.reset { color: var(--blue-dark); border: 0; background: none; font-size: 14px; text-decoration: underline; }
-@media (max-width: 670px) { .form { margin-bottom: 34px; } .controls { width: 100%; justify-content: stretch; } .field { width: calc(50% - 8px); } .mileage { flex: 1 1 100%; } .mileageInputs label { width: 50%; } .controls > button { flex: 1; } }
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 56px;
+}
+.controls {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+}
+.field {
+  display: grid;
+  gap: 8px;
+  width: 204px;
+}
+.field > label,
+.mileage legend {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+.selectWrap {
+  position: relative;
+}
+.selectWrap svg {
+  position: absolute;
+  right: 16px;
+  top: 15px;
+  pointer-events: none;
+  font-size: 16px;
+}
+.selectWrap select {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  width: 100%;
+  padding: 11px 38px 11px 16px;
+  background: var(--surface);
+  height: 44px;
+  color: var(--ink);
+  font-weight: 500;
+}
+.mileage {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.mileage legend {
+  padding: 0;
+  margin-bottom: 8px;
+}
+.mileageInputs {
+  display: flex;
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.mileageInputs label {
+  width: 160px;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  gap: 4px;
+  padding: 0 16px;
+}
+.mileageInputs label:first-child {
+  border-right: 1px solid var(--line);
+}
+.mileageInputs input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--ink);
+}
+.mileageInputs label:focus-within {
+  outline: 2px solid #93b2ff;
+  outline-offset: -2px;
+}
+.mileageInputs input:focus {
+  outline: none;
+}
+.controls > button {
+  min-width: 156px;
+}
+.error {
+  color: #b42318;
+  font-size: 14px;
+}
+.reset {
+  color: var(--blue-dark);
+  border: 0;
+  background: none;
+  font-size: 14px;
+  text-decoration: underline;
+}
+@media (max-width: 670px) {
+  .form {
+    margin-bottom: 34px;
+  }
+  .controls {
+    width: 100%;
+    justify-content: stretch;
+  }
+  .field {
+    width: calc(50% - 8px);
+  }
+  .mileage {
+    flex: 1 1 100%;
+  }
+  .mileageInputs label {
+    width: 50%;
+  }
+  .controls > button {
+    flex: 1;
+  }
+}

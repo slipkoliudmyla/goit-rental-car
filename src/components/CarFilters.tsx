@@ -39,9 +39,18 @@ export default function CarFilters({ options, isLoading, onApply, onReset }: Pro
         <div className={styles.field}>
           <label htmlFor="brand">Car brand</label>
           <div className={styles.selectWrap}>
-            <select id="brand" value={draft.brand} onChange={(event) => update('brand', event.target.value)} disabled={isLoading || !options}>
+            <select
+              id="brand"
+              value={draft.brand}
+              onChange={(event) => update('brand', event.target.value)}
+              disabled={isLoading || !options}
+            >
               <option value="">Choose a brand</option>
-              {options?.brands.map((brand) => <option key={brand} value={brand}>{brand}</option>)}
+              {options?.brands.map((brand) => (
+                <option key={brand} value={brand}>
+                  {brand}
+                </option>
+              ))}
             </select>
             <FiChevronDown aria-hidden="true" />
           </div>
@@ -49,9 +58,18 @@ export default function CarFilters({ options, isLoading, onApply, onReset }: Pro
         <div className={styles.field}>
           <label htmlFor="price">Price/ 1 hour</label>
           <div className={styles.selectWrap}>
-            <select id="price" value={draft.price} onChange={(event) => update('price', event.target.value)} disabled={isLoading || !options}>
+            <select
+              id="price"
+              value={draft.price}
+              onChange={(event) => update('price', event.target.value)}
+              disabled={isLoading || !options}
+            >
               <option value="">Choose a price</option>
-              {prices.map((price) => <option key={price} value={price}>To ${price}</option>)}
+              {prices.map((price) => (
+                <option key={price} value={price}>
+                  To ${price}
+                </option>
+              ))}
             </select>
             <FiChevronDown aria-hidden="true" />
           </div>
@@ -59,14 +77,44 @@ export default function CarFilters({ options, isLoading, onApply, onReset }: Pro
         <fieldset className={styles.mileage}>
           <legend>Car mileage / km</legend>
           <div className={styles.mileageInputs}>
-            <label htmlFor="minMileage"><span>From</span><input id="minMileage" aria-label="Mileage from" inputMode="numeric" pattern="[0-9]*" value={draft.minMileage} onChange={(event) => update('minMileage', event.target.value)} /></label>
-            <label htmlFor="maxMileage"><span>To</span><input id="maxMileage" aria-label="Mileage to" inputMode="numeric" pattern="[0-9]*" value={draft.maxMileage} onChange={(event) => update('maxMileage', event.target.value)} /></label>
+            <label htmlFor="minMileage">
+              <span>From</span>
+              <input
+                id="minMileage"
+                aria-label="Mileage from"
+                inputMode="numeric"
+                pattern="[0-9]*"
+                value={draft.minMileage}
+                onChange={(event) => update('minMileage', event.target.value)}
+              />
+            </label>
+            <label htmlFor="maxMileage">
+              <span>To</span>
+              <input
+                id="maxMileage"
+                aria-label="Mileage to"
+                inputMode="numeric"
+                pattern="[0-9]*"
+                value={draft.maxMileage}
+                onChange={(event) => update('maxMileage', event.target.value)}
+              />
+            </label>
           </div>
         </fieldset>
-        <button className="button button-primary" type="submit">Search</button>
+        <button className="button button-primary" type="submit">
+          Search
+        </button>
       </div>
-      {error && <p role="alert" className={styles.error}>{error}</p>}
-      {Object.values(draft).some(Boolean) && <button className={styles.reset} type="button" onClick={reset}>Clear filters</button>}
+      {error && (
+        <p role="alert" className={styles.error}>
+          {error}
+        </p>
+      )}
+      {Object.values(draft).some(Boolean) && (
+        <button className={styles.reset} type="button" onClick={reset}>
+          Clear filters
+        </button>
+      )}
     </form>
   );
 }

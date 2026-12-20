@@ -1,10 +1,22 @@
-import type { BookingRequest, BookingResponse, Car, CarPage, FilterOptions, Filters } from '@/types/car';
+import type {
+  BookingRequest,
+  BookingResponse,
+  Car,
+  CarPage,
+  FilterOptions,
+  Filters,
+} from '@/types/car';
 
-export const API_BASE = (process.env.NEXT_PUBLIC_API_URL ?? 'https://car-rental-api.goit.study').replace(/\/$/, '');
+export const API_BASE = (
+  process.env.NEXT_PUBLIC_API_URL ?? 'https://car-rental-api.goit.study'
+).replace(/\/$/, '');
 export const PAGE_SIZE = 12;
 
 export class ApiError extends Error {
-  constructor(public readonly status: number, message: string) {
+  constructor(
+    public readonly status: number,
+    message: string,
+  ) {
     super(message);
     this.name = 'ApiError';
   }

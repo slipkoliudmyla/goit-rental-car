@@ -7,7 +7,9 @@ export default function HomePage() {
       <div className={styles.content}>
         <h1 id="hero-heading">Find your perfect rental car</h1>
         <p>Reliable and budget-friendly rentals for any journey</p>
-        <Link className="button button-primary" href="/catalog">View Catalog</Link>
+        <Link className="button button-primary" href="/catalog">
+          View Catalog
+        </Link>
       </div>
     </section>
   );
