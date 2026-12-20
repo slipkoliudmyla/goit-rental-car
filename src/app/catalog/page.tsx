@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
+import { Spinner } from '@/components/Status';
 import Catalog from '@/components/Catalog';
 import styles from './CatalogPage.module.css';
 
@@ -13,7 +15,9 @@ export default function CatalogPage() {
       <h1 className="sr-only" id="catalog-heading">
         Car catalog
       </h1>
-      <Catalog />
+      <Suspense fallback={<Spinner label="Loading catalog…" />}>
+        <Catalog />
+      </Suspense>
     </section>
   );
 }

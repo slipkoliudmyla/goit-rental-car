@@ -1,9 +1,16 @@
 'use client';
 
-import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useState, useSyncExternalStore } from 'react';
-import { getCars, getFilterOptions } from '@/lib/api';
-import type { Filters } from '@/types/car';
+import {
+  useInfiniteQuery,
+  useQuery,
+  useQueryClient,
+  type InfiniteData,
+} from '@tanstack/react-query';
+import { useMemo, useSyncExternalStore } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { apiErrorMessage, getCars, getFilterOptions } from '@/lib/api';
+import { filterQuery, filtersFromQuery } from '@/lib/filters';
+import type { CarPage, Filters } from '@/types/car';
 import CarFilters from './CarFilters';
 import CarCard from './CarCard';
 import { EmptyState, ErrorState, Spinner } from './Status';
@@ -54,9 +61,10 @@ function toggleFavorite(id: string) {
 }
 
 export default function Catalog() {
-  const [filters, setFilters] = useState<Filters>({});
-  // The filter form is remounted on an external reset, clearing both draft and applied state.
-  const [formKey, setFormKey] = useState(0);
+  const searchParams = useSearchParams();
+  const filters = useMemo(() => filtersFromQuery(searchParams), [searchParams]);
+  const queryKey = ['cars', filters] as const;
+  const filterKey = filterQuery(filters);
   const serializedFavorites = useSyncExternalStore(
     subscribeFavorites,
     getFavoritesSnapshot,
@@ -77,33 +85,36 @@ export default function Catalog() {
     queryFn: ({ signal }) => getFilterOptions(signal),
   });
   const cars = useInfiniteQuery({
-    queryKey: ['cars', filters],
+    queryKey,
     queryFn: ({ pageParam, signal }) => getCars(filters, pageParam, signal),
     initialPageParam: 1,
     getNextPageParam: (lastPage) =>
       lastPage.page < lastPage.totalPages ? lastPage.page + 1 : undefined,
     staleTime: 0,
+    gcTime: 0,
   });
-  const reset = () => {
-    apply({});
-    setFormKey((value) => value + 1);
-  };
-  // Every filter combination has its own key. Removing other catalog queries means returning to
-  // a previous filter always starts at page one rather than reusing appended pages.
   const queryClient = useQueryClient();
   const apply = (next: Filters) => {
-    if (JSON.stringify(next) === JSON.stringify(filters)) {
+    const nextKey = filterQuery(next);
+    if (nextKey === filterKey) {
+      // A deliberate repeat search starts at page one; keep the first page visible
+      // while refreshing instead of silently re-fetching all appended pages.
+      queryClient.setQueryData<InfiniteData<CarPage>>(queryKey, (data) =>
+        data
+          ? { pages: data.pages.slice(0, 1), pageParams: data.pageParams.slice(0, 1) }
+          : undefined,
+      );
       void cars.refetch();
       return;
     }
-    queryClient.removeQueries({ queryKey: ['cars'], type: 'inactive' });
-    setFilters(next);
+    window.history.pushState(null, '', nextKey ? `/catalog?${nextKey}` : '/catalog');
   };
   const listings = cars.data?.pages.flatMap((page) => page.cars) ?? [];
   return (
     <>
       <CarFilters
-        key={formKey}
+        key={filterKey}
+        applied={filters}
         options={filterOptions.data}
         isLoading={filterOptions.isPending}
         onApply={apply}
@@ -112,7 +123,7 @@ export default function Catalog() {
       {filterOptions.isError && (
         <div className={styles.notice}>
           <ErrorState
-            message="Filter options could not be loaded."
+            message={apiErrorMessage(filterOptions.error, 'Filter options could not be loaded.')}
             retry={() => void filterOptions.refetch()}
           />
         </div>
@@ -124,11 +135,22 @@ export default function Catalog() {
       )}
       {cars.isError && !cars.data && (
         <ErrorState
-          message="We could not load the cars. Please try again."
+          message={apiErrorMessage(cars.error, 'We could not load the cars. Please try again.')}
           retry={() => void cars.refetch()}
         />
       )}
-      {cars.isSuccess && listings.length === 0 && <EmptyState reset={reset} />}
+      {cars.isRefetching && (
+        <div className={styles.refresh}>
+          <Spinner label="Refreshing cars…" />
+        </div>
+      )}
+      {cars.isRefetchError && cars.data && !cars.isFetchNextPageError && (
+        <ErrorState
+          message={apiErrorMessage(cars.error, 'Could not refresh cars. Please try again.')}
+          retry={() => void cars.refetch()}
+        />
+      )}
+      {cars.isSuccess && listings.length === 0 && !cars.isRefetching && <EmptyState />}
       {listings.length > 0 && (
         <>
           <div className={styles.grid} aria-label="Available cars">
@@ -149,7 +171,7 @@ export default function Catalog() {
               <button
                 className="button button-outline"
                 onClick={() => void cars.fetchNextPage()}
-                disabled={cars.isFetchingNextPage}
+                disabled={cars.isFetching}
                 type="button"
               >
                 {cars.isFetchingNextPage ? <Spinner label="Loading…" /> : 'Load More'}

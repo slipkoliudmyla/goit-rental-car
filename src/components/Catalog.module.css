@@ -42,3 +42,10 @@
     grid-template-columns: 1fr;
   }
 }
+
+.refresh {
+  display: flex;
+  justify-content: center;
+  color: var(--blue-dark);
+  margin-bottom: 20px;
+}

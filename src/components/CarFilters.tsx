@@ -1,18 +1,19 @@
 import { useState, type FormEvent } from 'react';
 import { FiChevronDown } from 'react-icons/fi';
-import { EMPTY_DRAFT, filtersFromDraft, priceChoices } from '@/lib/filters';
+import { EMPTY_DRAFT, draftFromFilters, filtersFromDraft, priceChoices } from '@/lib/filters';
 import type { FilterDraft, FilterOptions, Filters } from '@/types/car';
 import styles from './CarFilters.module.css';
 
 interface Props {
   options?: FilterOptions;
   isLoading: boolean;
+  applied: Filters;
   onApply: (filters: Filters) => void;
   onReset: () => void;
 }
 
-export default function CarFilters({ options, isLoading, onApply, onReset }: Props) {
-  const [draft, setDraft] = useState<FilterDraft>({ ...EMPTY_DRAFT });
+export default function CarFilters({ options, isLoading, applied, onApply, onReset }: Props) {
+  const [draft, setDraft] = useState<FilterDraft>(() => draftFromFilters(applied));
   const [error, setError] = useState('');
   const update = (key: keyof FilterDraft, value: string) => {
     setDraft((previous) => ({ ...previous, [key]: value }));

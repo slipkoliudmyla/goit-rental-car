@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import CarImage from './CarImage';
 import Link from 'next/link';
 import { FiHeart } from 'react-icons/fi';
 import { FaHeart } from 'react-icons/fa';
@@ -18,13 +18,11 @@ export default function CarCard({
   return (
     <article className={styles.card}>
       <div className={styles.imageWrap}>
-        <Image
+        <CarImage
           src={car.img}
           alt={`${car.year} ${car.brand} ${car.model}`}
-          fill
           sizes="(max-width: 520px) 95vw, (max-width: 800px) 46vw, (max-width: 1100px) 30vw, 276px"
           className={styles.image}
-          unoptimized
         />
         <button
           type="button"

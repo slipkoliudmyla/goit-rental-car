@@ -1,6 +1,6 @@
 import { cache, type ReactNode } from 'react';
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import CarImage from '@/components/CarImage';
 import { notFound } from 'next/navigation';
 import { FiMapPin, FiCheckCircle, FiCalendar, FiSettings, FiDroplet } from 'react-icons/fi';
 import { PiCarProfile } from 'react-icons/pi';
@@ -47,12 +47,10 @@ export default async function CarDetailsPage({ params }: Props) {
     <div className={`container ${styles.layout}`}>
       <div className={styles.left}>
         <div className={styles.photo}>
-          <Image
+          <CarImage
             src={car.img}
             alt={`${car.brand} ${car.model}, ${car.year}`}
-            fill
             sizes="(max-width: 900px) 94vw, 640px"
-            unoptimized
             priority
             className={styles.image}
           />

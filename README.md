@@ -11,6 +11,8 @@ A car-rental web application for the GoIT final test task. It retrieves real veh
 - Car detail pages opened in a new browser tab, with rental conditions, specifications, features, and a booking form.
 - Booking request via the official API with success and error messages; the optional preferred date is included in the API comment.
 - Favorite vehicles stored locally, accessible labels, loading indicators, empty and error states.
+- Applied filters are shareable in the catalog URL; direct navigation, browser history and reload preserve their values.
+- Requests have a 12-second timeout and runtime response validation. A repeated search shows a refresh indicator.
 
 ## Technology
 
@@ -48,7 +50,7 @@ Official [Swagger documentation](https://car-rental-api.goit.study/api-docs/).
 | GET    | `/cars/{id}`                     | Car details                                                                                |
 | POST   | `/cars/{carId}/booking-requests` | Send booking data: `name`, `email`, optional `comment`                                     |
 
-The API interprets `price` as an upper limit. Images are returned by the official backend; the home-page hero is an original generated photograph-style asset.
+The API interprets `price` as an upper limit. It also silently ignores `maxMileage=0`, so the form requires a positive maximum while allowing a zero minimum. Photos are chosen by the live API image URL. The 22 unique photos in the current educational dataset have locally optimized WebP derivatives; newly introduced URLs from the official image host use lazy-loaded originals, with an unavailable-photo fallback. The home-page hero is an original generated photograph-style asset.
 
 ## Architecture
 
@@ -72,7 +74,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-The browser integration checks use real read-only API requests for the catalog and details. The POST booking request is intercepted in the automated test to avoid creating a real booking on the shared educational backend.
+The browser integration checks use real read-only API requests for the catalog and details. The automated booking test intercepts POST to exercise the UI safely. A separate one-off integration smoke test against the educational booking endpoint returned HTTP 201 using synthetic test data and a comment marking it as an educational test.
 
 ## Deployment
 

@@ -20,14 +20,11 @@ export function ErrorState({ message, retry }: { message: string; retry: () => v
   );
 }
 
-export function EmptyState({ reset }: { reset: () => void }) {
+export function EmptyState() {
   return (
     <div className={styles.panel}>
       <h2>No cars found</h2>
       <p>Try another brand, price or mileage range.</p>
-      <button className="button button-outline" type="button" onClick={reset}>
-        Clear filters
-      </button>
     </div>
   );
 }

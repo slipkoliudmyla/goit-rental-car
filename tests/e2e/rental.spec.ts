@@ -168,3 +168,53 @@ test('Load More retains the selected price filter and images render', async ({ p
     .toBe(true);
   expect(errors).toEqual([]);
 });
+
+test('refreshing same filters shows loader; URL survives reload and direct navigation', async ({
+  page,
+}) => {
+  await page.goto('/catalog?maxMileage=6500');
+  await expect(page.getByLabel('Mileage to')).toHaveValue('6500');
+  await expect(page.getByRole('article').first()).toBeVisible();
+  await page.route(`${API_BASE}/cars?**`, async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 750));
+    await route.continue();
+  });
+  await page.getByRole('button', { name: 'Search', exact: true }).click();
+  await expect(page.getByText('Refreshing cars…')).toBeVisible();
+  await expect(page.getByText('Refreshing cars…')).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByLabel('Mileage to')).toHaveValue('6500');
+  await expect(page.getByRole('article').first()).toBeVisible();
+  const href = await page
+    .getByRole('link', { name: /read more about/i })
+    .first()
+    .getAttribute('href');
+  await page.goto(href!);
+  await expect(page.getByRole('heading', { name: 'Book your car now' })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Book your car now' })).toBeVisible();
+  const today = await page.locator('#date').getAttribute('min');
+  expect(today).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  await page.locator('#date').fill('2020-01-01');
+  expect(
+    await page
+      .locator('#date')
+      .evaluate((input: HTMLInputElement) => input.validity.rangeUnderflow),
+  ).toBe(true);
+});
+
+test('zero maximum is rejected and empty result has exactly one clear button', async ({ page }) => {
+  await page.goto('/catalog');
+  await expect(page.getByRole('article').first()).toBeVisible();
+  await page.getByLabel('Mileage to').fill('0');
+  await page.getByRole('button', { name: 'Search', exact: true }).click();
+  await expect(
+    page.getByRole('alert').filter({ hasText: 'Maximum mileage must be greater than zero' }),
+  ).toBeVisible();
+  await page.getByLabel('Mileage to').fill('1');
+  await page.getByRole('button', { name: 'Search', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'No cars found' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Clear filters', exact: true })).toHaveCount(1);
+  await page.getByRole('button', { name: 'Clear filters', exact: true }).click();
+  await expect(page.getByRole('article').first()).toBeVisible();
+});

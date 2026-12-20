@@ -1,9 +1,9 @@
 'use client';
 
 import { useMutation } from '@tanstack/react-query';
-import { useState, type FormEvent } from 'react';
+import { useState, useSyncExternalStore, type FormEvent } from 'react';
 import { FiCheckCircle } from 'react-icons/fi';
-import { bookCar } from '@/lib/api';
+import { apiErrorMessage, bookCar, ApiError } from '@/lib/api';
 import { bookingPayload, type BookingDraft } from '@/lib/booking';
 import { Spinner } from './Status';
 import styles from './BookingForm.module.css';
@@ -19,7 +19,17 @@ function localToday() {
   ].join('-');
 }
 
+function subscribeToDate(callback: () => void) {
+  window.addEventListener('focus', callback);
+  document.addEventListener('visibilitychange', callback);
+  return () => {
+    window.removeEventListener('focus', callback);
+    document.removeEventListener('visibilitychange', callback);
+  };
+}
+
 export default function BookingForm({ carId }: { carId: string }) {
+  const today = useSyncExternalStore(subscribeToDate, localToday, () => '');
   const [draft, setDraft] = useState<BookingDraft>({ ...EMPTY });
   const [validationError, setValidationError] = useState('');
   const mutation = useMutation({
@@ -90,6 +100,7 @@ export default function BookingForm({ carId }: { carId: string }) {
           <input
             id="date"
             type="date"
+            min={today || undefined}
             className={draft.date ? styles.dateSelected : styles.dateEmpty}
             value={draft.date}
             onChange={(event) => update('date', event.target.value)}
@@ -115,7 +126,12 @@ export default function BookingForm({ carId }: { carId: string }) {
         )}
         {mutation.isError && (
           <p role="alert" className={styles.error}>
-            Could not send your booking request. Please check your details and try again.
+            {mutation.error instanceof ApiError && mutation.error.status === 408
+              ? 'The booking response timed out. Your request may have been received.'
+              : apiErrorMessage(
+                  mutation.error,
+                  'Could not send your booking request. Please check your details and try again.',
+                )}
           </p>
         )}
         {mutation.isSuccess && (
