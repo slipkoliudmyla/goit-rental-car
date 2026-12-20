@@ -1,0 +1,19 @@
+.booking { border: 1px solid var(--line); border-radius: 10px; padding: 31px; }
+.booking h2 { font-size: 20px; font-weight: 600; line-height: 1.2; }
+.intro { margin-top: 8px; color: var(--muted); font-size: 16px; }
+.form { display: grid; gap: 16px; margin-top: 24px; }
+.form input, .form textarea { width: 100%; background: var(--surface); color: var(--ink); border: 1px solid transparent; border-radius: 12px; padding: 12px 20px; min-height: 48px; }
+.form input::placeholder, .form textarea::placeholder { color: var(--muted); opacity: 1; }
+.form textarea { resize: vertical; min-height: 88px; }
+.form > button { justify-self: center; margin-top: 8px; min-width: 156px; }
+.dateWrap { position: relative; }
+.datePlaceholder { position: absolute; left: 20px; top: 12px; color: var(--muted); pointer-events: none; z-index: 1; }
+.dateEmpty { color: transparent !important; }
+.dateEmpty::-webkit-datetime-edit { opacity: 0; }
+.dateEmpty:focus::-webkit-datetime-edit { opacity: 1; color: var(--ink); }
+.dateWrap:focus-within .datePlaceholder { opacity: 0; }
+.success { display: flex; gap: 10px; color: #067647; background: #ecfdf3; padding: 12px; border-radius: 8px; }
+.success svg { flex-shrink: 0; }
+.success p { font-size: 14px; }
+.error { color: #b42318; font-size: 14px; }
+@media (max-width: 480px) { .booking { padding: 20px; } }

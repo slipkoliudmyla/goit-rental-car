@@ -1,0 +1,19 @@
+.layout { display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 488px); gap: 72px; padding-top: 84px; padding-bottom: 104px; }
+.left { display: grid; gap: 40px; align-content: start; }
+.photo { position: relative; aspect-ratio: 640/512; background: #e9ebed; border-radius: 19px; overflow: hidden; }
+.image { object-fit: cover; }
+.information { display: grid; gap: 32px; align-content: start; padding-top: 20px; }
+.title { display: flex; gap: 16px; flex-wrap: wrap; align-items: baseline; }
+.title h1 { font-weight: 600; font-size: 24px; line-height: 1.34; }
+.id { font-size: 16px; color: var(--muted); }
+.location { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.location span { display: inline-flex; align-items: center; gap: 4px; }
+.price { margin-top: 16px; color: var(--blue); font-size: 24px; font-weight: 600; }
+.description { margin-top: 32px; }
+.address { color: var(--muted); font-size: 13px; margin-top: 12px; }
+.detailsList h2 { font-size: 20px; font-weight: 600; margin-bottom: 16px; line-height: 1.2; }
+.detailsList ul { margin: 0; padding: 0; display: grid; gap: 8px; list-style: none; }
+.detailsList li { display: flex; align-items: flex-start; gap: 8px; }
+.detailsList svg { flex: 0 0 16px; height: 18px; margin-top: 3px; }
+@media (max-width: 1100px) { .layout { gap: 36px; } }
+@media (max-width: 850px) { .layout { grid-template-columns: 1fr; padding-top: 36px; gap: 36px; } .information { padding-top: 0; } }
