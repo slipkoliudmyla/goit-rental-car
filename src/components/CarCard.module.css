@@ -1,0 +1,15 @@
+.card { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.imageWrap { position: relative; aspect-ratio: 276/268; border-radius: 14px; overflow: hidden; background: #e9ebed; }
+.image { object-fit: cover; }
+.favorite { position: absolute; right: 12px; top: 12px; width: 32px; height: 32px; border: 0; background: rgba(16,24,40,.20); display: grid; place-items: center; border-radius: 50%; color: white; font-size: 20px; }
+.favorite:hover { background: rgba(16,24,40,.5); }
+.favorite svg { stroke: currentColor; }
+.selected { color: var(--blue); }
+.title { display: flex; align-items: baseline; gap: 10px; justify-content: space-between; margin-top: 8px; }
+.title h2 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; font-weight: 600; line-height: 1.5; }
+.title h2 span { color: var(--blue); }
+.title strong { font-weight: 600; flex: none; }
+.meta { display: grid; gap: 4px; color: var(--muted); font-size: 12px; line-height: 1.35; padding-bottom: 20px; }
+.meta p { display: flex; gap: 6px; flex-wrap: wrap; }
+.meta span:not(:last-child) { padding-right: 6px; border-right: 1px solid var(--line); }
+.card > a { margin-top: auto; }

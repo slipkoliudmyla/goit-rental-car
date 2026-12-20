@@ -1,0 +1,2 @@
+.catalog { padding-top: 84px; padding-bottom: 124px; }
+@media (max-width: 800px) { .catalog { padding-top: 44px; padding-bottom: 72px; } }
