@@ -78,6 +78,8 @@ The browser integration checks use real read-only API requests for the catalog a
 
 ## Deployment
 
+**Live demo:** [https://goit-rental-car-bay.vercel.app](https://goit-rental-car-bay.vercel.app)
+
 Import this repository into Vercel. Select the Next.js framework preset, leave the default build settings, and deploy. The API URL is already configured by default.
 
 ## Student
