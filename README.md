@@ -84,4 +84,4 @@ Import this repository into Vercel. Select the Next.js framework preset, leave t
 
 ## Student
 
-Liudmyla Slipko — GoIT student, [@slipkoliudmyla](https://github.com/slipkoliudmyla). Educational project prepared with AI assistance.
+Liudmyla Slipko — GoIT student, [@slipkoliudmyla](https://github.com/slipkoliudmyla).
